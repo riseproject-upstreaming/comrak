@@ -38,6 +38,7 @@ jobs:
           contains(github.event.head_commit.message, 'cibuildwheel')
         )
       )
+      || (github.event_name == 'pull_request')
       || (github.event_name == 'workflow_dispatch')
       || (github.event_name == 'workflow_run')
     steps:
@@ -62,6 +63,8 @@ jobs:
             target: s390x
           - runner: ubuntu-22.04
             target: ppc64le
+          - runner: ubuntu-22.04
+            target: riscv64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
